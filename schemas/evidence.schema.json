@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://athenaindex.com/schemas/evidence.schema.json",
+  "title": "Evidence",
+  "description": "Data supporting or contradicting a claim",
+  "type": "object",
+  "required": ["id", "claim_id", "evidence_type", "collected_at"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "claim_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Reference to the claim this evidence relates to"
+    },
+    "evidence_type": {
+      "type": "string",
+      "enum": ["market_outcome", "public_record", "correction", "disclosure", "external_benchmark"],
+      "description": "Type of evidence"
+    },
+    "data": {
+      "type": "object",
+      "description": "Domain-specific evidence data",
+      "additionalProperties": true
+    },
+    "source_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "collected_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "verified": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

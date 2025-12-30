@@ -1,0 +1,185 @@
+openapi: 3.0.3
+info:
+  title: Athena Index API
+  description: |
+    Public API reference for Athena credibility infrastructure.
+    
+    This is a reference specification. Production implementations may vary.
+  version: 1.0.0
+  contact:
+    name: Athena Index
+    url: https://athenaindex.com
+    email: api@athenaindex.com
+  license:
+    name: Apache 2.0
+    url: https://www.apache.org/licenses/LICENSE-2.0
+
+servers:
+  - url: https://api.athenaindex.com/v1
+    description: Production API
+
+paths:
+  /entities:
+    get:
+      summary: List entities
+      description: Retrieve a paginated list of entities being tracked
+      parameters:
+        - name: domain
+          in: query
+          schema:
+            type: string
+          description: Filter by domain (e.g., crypto, journalism)
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 50
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  entities:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Entity'
+                  total:
+                    type: integer
+
+  /entities/{entity_id}:
+    get:
+      summary: Get entity details
+      parameters:
+        - name: entity_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Entity'
+
+  /entities/{entity_id}/score:
+    get:
+      summary: Get entity credibility score
+      parameters:
+        - name: entity_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: window
+          in: query
+          schema:
+            type: string
+            enum: [30d, 90d, all_time]
+            default: all_time
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Score'
+
+  /rankings:
+    get:
+      summary: Get entity rankings
+      parameters:
+        - name: domain
+          in: query
+          schema:
+            type: string
+        - name: window
+          in: query
+          schema:
+            type: string
+            enum: [30d, 90d, all_time]
+            default: all_time
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 50
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    rank:
+                      type: integer
+                    entity:
+                      $ref: '#/components/schemas/Entity'
+                    score:
+                      $ref: '#/components/schemas/Score'
+
+components:
+  schemas:
+    Entity:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        slug:
+          type: string
+        entity_type:
+          type: string
+          enum: [individual, organization, outlet, institution]
+        domain:
+          type: string
+
+    Score:
+      type: object
+      properties:
+        overall_score:
+          type: number
+          minimum: 0
+          maximum: 100
+        pillars:
+          type: object
+          properties:
+            outcome_alignment:
+              type: number
+            calibration:
+              type: number
+            consistency:
+              type: number
+            specificity:
+              type: number
+            transparency:
+              type: number
+            accountability:
+              type: number
+        confidence:
+          type: number
+          minimum: 0
+          maximum: 1
+        window:
+          type: string
+        methodology_version:
+          type: string
+        calculated_at:
+          type: string
+          format: date-time

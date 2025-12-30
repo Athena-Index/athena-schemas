@@ -1,0 +1,64 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://athenaindex.com/schemas/claim.schema.json",
+  "title": "Claim",
+  "description": "A falsifiable statement made by an entity",
+  "type": "object",
+  "required": ["id", "entity_id", "claim_text", "claim_type", "created_at"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "entity_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Reference to the entity who made this claim"
+    },
+    "claim_text": {
+      "type": "string",
+      "description": "The original claim text"
+    },
+    "claim_type": {
+      "type": "string",
+      "enum": ["predictive", "factual", "conditional", "declarative"],
+      "description": "Classification of the claim"
+    },
+    "confidence_expressed": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Confidence level expressed by the entity (0-1)"
+    },
+    "timeframe": {
+      "type": "object",
+      "properties": {
+        "start": { "type": "string", "format": "date-time" },
+        "end": { "type": "string", "format": "date-time" },
+        "text": { "type": "string" }
+      }
+    },
+    "target": {
+      "type": "object",
+      "description": "Domain-specific target (e.g., price, outcome)",
+      "properties": {
+        "asset": { "type": "string" },
+        "value": { "type": "number" },
+        "direction": { "type": "string", "enum": ["up", "down", "neutral"] }
+      }
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "platform": { "type": "string" },
+        "url": { "type": "string", "format": "uri" },
+        "content_id": { "type": "string" }
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the claim was recorded (immutable)"
+    }
+  }
+}

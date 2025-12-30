@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://athenaindex.com/schemas/entity.schema.json",
+  "title": "Entity",
+  "description": "A subject being evaluated for credibility",
+  "type": "object",
+  "required": ["id", "name", "entity_type", "created_at"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique identifier for the entity"
+    },
+    "name": {
+      "type": "string",
+      "description": "Display name of the entity"
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "URL-safe identifier"
+    },
+    "entity_type": {
+      "type": "string",
+      "enum": ["individual", "organization", "outlet", "institution"],
+      "description": "Type of entity"
+    },
+    "domain": {
+      "type": "string",
+      "description": "Primary domain (e.g., crypto, journalism, finance)"
+    },
+    "bio": {
+      "type": "string",
+      "description": "Brief description of the entity"
+    },
+    "social_accounts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "platform": { "type": "string" },
+          "handle": { "type": "string" },
+          "url": { "type": "string", "format": "uri" }
+        }
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://athenaindex.com/schemas/score.schema.json",
+  "title": "Score",
+  "description": "A synthesized representation of credibility at a point in time",
+  "type": "object",
+  "required": ["id", "entity_id", "overall_score", "pillars", "window", "methodology_version", "calculated_at"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "entity_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "overall_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "Athena Index score (0-100)"
+    },
+    "pillars": {
+      "type": "object",
+      "description": "Breakdown by pillar",
+      "properties": {
+        "outcome_alignment": { "type": "number", "minimum": 0, "maximum": 100 },
+        "calibration": { "type": "number", "minimum": 0, "maximum": 100 },
+        "consistency": { "type": "number", "minimum": 0, "maximum": 100 },
+        "specificity": { "type": "number", "minimum": 0, "maximum": 100 },
+        "transparency": { "type": "number", "minimum": 0, "maximum": 100 },
+        "accountability": { "type": "number", "minimum": 0, "maximum": 100 }
+      },
+      "required": ["outcome_alignment", "calibration", "consistency", "specificity", "transparency", "accountability"]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Confidence in score reliability"
+    },
+    "window": {
+      "type": "string",
+      "enum": ["30d", "90d", "all_time"],
+      "description": "Time window for this score"
+    },
+    "sample_size": {
+      "type": "integer",
+      "description": "Number of claims evaluated"
+    },
+    "methodology_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Semantic version of methodology used"
+    },
+    "calculated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

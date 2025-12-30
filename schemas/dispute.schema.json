@@ -1,0 +1,61 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://athenaindex.com/schemas/dispute.schema.json",
+  "title": "Dispute",
+  "description": "A formal challenge to an Athena score or claim interpretation",
+  "type": "object",
+  "required": ["id", "dispute_type", "entity_id", "description", "submitted_at", "status"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "dispute_type": {
+      "type": "string",
+      "enum": ["claim_interpretation", "evidence_error", "calculation_error", "methodology_concern"],
+      "description": "Category of dispute"
+    },
+    "entity_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Entity whose score is being disputed"
+    },
+    "claim_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Specific claim being disputed (optional)"
+    },
+    "description": {
+      "type": "string",
+      "description": "Detailed description of the dispute"
+    },
+    "supporting_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uri"
+      },
+      "description": "Links to supporting evidence"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["submitted", "in_review", "needs_info", "investigating", "resolved", "rejected", "appealed"],
+      "description": "Current status of the dispute"
+    },
+    "resolution": {
+      "type": "object",
+      "properties": {
+        "outcome": {
+          "type": "string",
+          "enum": ["error_confirmed", "no_error", "partial_error"]
+        },
+        "explanation": { "type": "string" },
+        "resolved_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "submitted_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}
